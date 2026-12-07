@@ -122,24 +122,19 @@ Client.unmanagedInstanceText = (Client.hasScenarios and "battleground, arena, sc
     or (Client.hasArenas and "battleground, arena")
     or "battleground"
 
--- The Cooldown Manager, and the one place in the collection where a feature is
--- decided by which game this is rather than by asking.
+-- The Cooldown Manager: retail and Forever, never the Classic clients.
 --
--- Forever ships every part of it and none of it works: Blizzard_CooldownViewer is
--- listed and loaded, C_CooldownViewer has its full function set, all four viewers
--- exist hidden at width 1, and C_CooldownViewer.IsCooldownViewerAvailable()
--- answers true - while no player can use it, and Blizzard have said it will not
--- be available. Every capability signal there is says yes, so asking the client is
--- the one thing that cannot work here.
+-- Forever's beta shipped every part of it inert (viewers hidden at width 1, and
+-- IsCooldownViewerAvailable answering true regardless), so it was refused here by
+-- name. The live Forever client has it working, so it is in.
 --
--- If it ever ships on Forever, delete the isForever term and let
--- IsCooldownViewerAvailable answer.
 -- Purely version-derived, and it has to be: the viewers are load-on-demand, so
--- looking for them at load time would answer "no" on a retail session where the
--- player simply has not opened them yet. This says whether the GAME has the
--- feature. Whether it is loaded and usable right now is a separate question, and
--- belongs to whoever is about to use it.
-Client.hasCooldownManager = Client.isRetail
+-- looking for them at load time would answer "no" on a session where the player
+-- simply has not opened them yet. This says whether the GAME has the feature.
+-- Whether it is loaded and usable right now is a separate question, and belongs
+-- to whoever is about to use it - PeaversCastBar still refuses a viewer that is
+-- hidden or at a placeholder width.
+Client.hasCooldownManager = Client.isRetail or Client.isForever
 
 --------------------------------------------------------------------------------
 -- Description

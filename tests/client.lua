@@ -51,7 +51,7 @@ for _, case in ipairs(CASES) do
     _G.PeaversCommons = {}
     _G.GetBuildInfo = function() return case.ver, "69893", "", case.iface end
 
-    -- A client that claims the Cooldown Manager as loudly as Forever does.
+    -- A client that claims the Cooldown Manager whether or not it has one.
     _G.C_CooldownViewer = { IsCooldownViewerAvailable = function() return true end }
     _G.EssentialCooldownViewer = {}
 
@@ -78,10 +78,10 @@ for _, case in ipairs(CASES) do
     check(case.key .. ".isClassic agrees", Client.isClassic,
         case.key == "era" or case.key == "anniversary" or case.key == "mists")
 
-    -- Only retail has a Cooldown Manager. Forever must refuse it however loudly
-    -- the client says yes - the stubs above say yes as loudly as it does - and the
-    -- Classic clients never had one.
-    check(case.key .. ".hasCooldownManager", Client.hasCooldownManager, case.key == "retail")
+    -- Retail and Forever have a Cooldown Manager. The Classic clients never had
+    -- one, and must refuse it even with the stubs above claiming it.
+    check(case.key .. ".hasCooldownManager", Client.hasCooldownManager,
+        case.key == "retail" or case.key == "forever")
 end
 
 if failures == 0 then
