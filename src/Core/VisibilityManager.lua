@@ -69,7 +69,8 @@ function VisibilityManager:GetContentType()
     elseif instanceType == "pvp" or instanceType == "arena" then
         return self.CONTENT_PVP
     elseif instanceType == "scenario" then
-        local delve = C_PartyInfo and C_PartyInfo.IsDelveInProgress and C_PartyInfo.IsDelveInProgress()
+        local party = _G.C_PartyInfo
+        local delve = party and party.IsDelveInProgress and party.IsDelveInProgress()
         if delve or difficultyID == DIFFICULTY_DELVE then
             return self.CONTENT_DELVE
         end
